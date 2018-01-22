@@ -25,7 +25,7 @@ func main() {
 
 	client, _ := openstack.NewDefaultClient(endpoint)
 
-	opts := &openstack.CreateTokenOpts{
+	copts := &openstack.CreateTokenOpts{
 		/*
 			Method: openstack.CreateTokenMethodToken,
 			TokenID:         openstack.String("REDACTED_TOKEN"),
@@ -46,5 +46,10 @@ func main() {
 			//UnscopedToken: openstack.Bool(true),
 		*/
 	}
-	client.Identity.CreateToken(opts)
+	token, _, _ := client.Identity.CreateToken(copts)
+
+	vopts := &openstack.ValidateTokenOpts{
+		SubjectToken: token,
+	}
+	client.Identity.ValidateToken(token, vopts)
 }
